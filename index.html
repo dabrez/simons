@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrantEngine-Sci — Advanced STEM Research Co-Pilot</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <div class="logo-icon">GE</div>
+                <div class="logo-text">
+                    <h1>GrantEngine<span>Sci</span></h1>
+                    <span class="version">v1.2.0 (Pre-Award)</span>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="dashboard-tab">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-tab="intake-tab">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                    <span>Project Intake</span>
+                </button>
+                <button class="nav-item" data-tab="financial-tab">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5 0.67 1.5 1.5-0.67 1.5-1.5 1.5z"/></svg>
+                    <span>Financial Engine</span>
+                </button>
+                <button class="nav-item" data-tab="compliance-tab">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                    <span>Administrative Suite</span>
+                </button>
+                <button class="nav-item" data-tab="narrative-tab">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                    <span>Technical Narrative</span>
+                </button>
+                <button class="nav-item" data-tab="audit-tab">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 8.5 10c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.76-.41-1.04-.26-.29-.41-.65-.41-1.04 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 8 6.5 8s1.5.67 1.5 1.5S7.33 11 6.5 11zm3 4c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5 0.67 1.5 1.5-0.67 1.5-1.5 1.5zm5 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5 0.67 1.5 1.5-0.67 1.5-1.5 1.5zm3-4c-.83 0-1.5-.67-1.5-1.5S16.67 8 17.5 8s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+                    <span>Red-Team Audit</span>
+                    <span class="badge" id="audit-badge-count">3</span>
+                </button>
+                <button class="nav-item" data-tab="export-tab">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2v9.67z"/></svg>
+                    <span>Export Center</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">PI</div>
+                    <div class="info">
+                        <span class="name">Dr. Sarah Jenkins</span>
+                        <span class="role">Principal Investigator</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header Bar -->
+            <header class="content-header">
+                <div class="header-title-container">
+                    <h2 id="current-tab-title">Academic Grant Co-Pilot</h2>
+                    <p id="current-tab-subtitle">Configure your proposal metadata, budget targets, and aims structure.</p>
+                </div>
+                <div class="header-actions">
+                    <div class="proposal-selector">
+                        <label for="proposal-select">Active Proposal:</label>
+                        <select id="proposal-select" class="dropdown-input" onchange="loadPresetProposal()">
+                            <option value="simons-neuro">NIH R01: Cortical Circuits in ASD Model</option>
+                            <option value="nsf-cise">NSF CISE: Distributed ML for Edge Devices</option>
+                            <option value="custom">+ Create New Proposal Scaffolding</option>
+                        </select>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Tab Contents -->
+            <div class="tab-viewport">
+                
+                <!-- 1. DASHBOARD TAB -->
+                <section class="tab-pane active" id="dashboard-tab">
+                    <div class="hero-card">
+                        <div class="hero-content">
+                            <h3>Defensive Grantsmanship Automation</h3>
+                            <p>Reviews are brutal; paylines are low (~10-15%). Stop wasting cognitive cycles formatting biosketches, adjusting budget escalation rates, and drafting boilerplate Data Management plans. GrantEngine-Sci builds the administrative machinery so you can focus on the science.</p>
+                            <div class="hero-actions">
+                                <button class="btn btn-primary" onclick="switchTab('intake-tab')">Begin Proposal Intake</button>
+                                <button class="btn btn-secondary" onclick="switchTab('audit-tab')">Run Red-Team Audit</button>
+                            </div>
+                        </div>
+                        <div class="hero-visual">
+                            <div class="radar-box">
+                                <div class="radar-circle circle-1"></div>
+                                <div class="radar-circle circle-2"></div>
+                                <div class="radar-circle circle-3"></div>
+                                <div class="radar-dot dot-1" data-label="Budget Esc. Done"></div>
+                                <div class="radar-dot dot-2" data-label="Red-Team Flaw Found"></div>
+                                <div class="radar-dot dot-3" data-label="SciENcv Ready"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-layout cols-3">
+                        <div class="metric-card bg-glass">
+                            <div class="metric-header">
+                                <span class="label">Budget Direct Cost Target</span>
+                                <span class="status status-success">MTDC Rule Active</span>
+                            </div>
+                            <div class="metric-value" id="dashboard-direct-value">$986,500</div>
+                            <p class="metric-desc">Project cumulative. Exclusions computed automatically.</p>
+                        </div>
+                        <div class="metric-card bg-glass">
+                            <div class="metric-header">
+                                <span class="label">Red-Team Risk Assessment</span>
+                                <span class="status status-warning" id="dashboard-audit-status">Medium Risk</span>
+                            </div>
+                            <div class="metric-value" id="dashboard-audit-score">4.8</div>
+                            <p class="metric-desc">NIH scale (1-9). Low scores indicate exceptional strength.</p>
+                        </div>
+                        <div class="metric-card bg-glass">
+                            <div class="metric-header">
+                                <span class="label">Compliance Packages Ready</span>
+                                <span class="status status-info">Ready to Compile</span>
+                            </div>
+                            <div class="metric-value" id="dashboard-pkg-count">4 / 5</div>
+                            <p class="metric-desc">Biosketch, DMS Plan, Facilities, Support Letters.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-layout cols-2 section-gap">
+                        <div class="card bg-glass">
+                            <h3>Current Proposal Checklist</h3>
+                            <ul class="task-list" id="dashboard-checklist">
+                                <!-- Populated dynamically by JS -->
+                            </ul>
+                        </div>
+
+                        <div class="card bg-glass">
+                            <h3>Quick-Launch Templates</h3>
+                            <p class="card-subtitle">Generate standalone subaward drafts or administrative biosketches immediately.</p>
+                            <div class="quick-links-grid">
+                                <button class="quick-btn" onclick="quickGenerate('biosketch')">
+                                    <span class="quick-icon">📄</span>
+                                    <span>NIH SciENcv Shell</span>
+                                </button>
+                                <button class="quick-btn" onclick="quickGenerate('dms')">
+                                    <span class="quick-icon">💾</span>
+                                    <span>NIH 2023 DMS Plan</span>
+                                </button>
+                                <button class="quick-btn" onclick="quickGenerate('facilities')">
+                                    <span class="quick-icon">🏫</span>
+                                    <span>Facilities & Equipment</span>
+                                </button>
+                                <button class="quick-btn" onclick="quickGenerate('support')">
+                                    <span class="quick-icon">✉️</span>
+                                    <span>LOI / Department Chair Letter</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. INTAKE TAB -->
+                <section class="tab-pane" id="intake-tab">
+                    <div class="card bg-glass">
+                        <h3>Phase 1: Intake & Metadata Scaffolding</h3>
+                        <p class="card-subtitle">Provide funding parameters and operational profiles. This structures the automated generation algorithms.</p>
+                        
+                        <div class="form-container grid-layout cols-2">
+                            <div class="form-group">
+                                <label for="intake-agency">Target Funding Agency</label>
+                                <select id="intake-agency" class="text-input" onchange="adjustAgencyPresets()">
+                                    <option value="NIH">National Institutes of Health (NIH) — FORMS-H/I</option>
+                                    <option value="NSF">National Science Foundation (NSF) — PAPPG 24-1</option>
+                                    <option value="DOE">Department of Energy (DOE) — SC Guidelines</option>
+                                    <option value="DOD">DOD/DARPA Technical Solicitations</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="intake-solicitation">FOA / NOFO Number</label>
+                                <input type="text" id="intake-solicitation" class="text-input" value="PA-23-110">
+                            </div>
+                            <div class="form-group">
+                                <label for="intake-deadline">Submission Deadline</label>
+                                <input type="date" id="intake-deadline" class="text-input" value="2026-10-05">
+                            </div>
+                            <div class="form-group">
+                                <label for="intake-budget-cap">Direct Cost Cap per Annum ($)</label>
+                                <input type="number" id="intake-budget-cap" class="text-input" value="250000">
+                            </div>
+                            <div class="form-group">
+                                <label for="intake-overhead-rate">Institutional F&A (Overhead) Rate (%)</label>
+                                <input type="number" id="intake-overhead-rate" class="text-input" value="54.5" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="intake-escalation">Annual Personnel Escalation Rate (%)</label>
+                                <input type="number" id="intake-escalation" class="text-input" value="3.5" step="0.1">
+                            </div>
+                        </div>
+
+                        <div class="form-group section-gap">
+                            <label for="intake-abstract">Project Abstract / Conceptual Core</label>
+                            <p class="field-desc">Provide a high-level summary of your hypothesis, experimental model, and core scientific goal.</p>
+                            <textarea id="intake-abstract" class="textarea-input" rows="6">We propose to decipher the microcircuit logic of atypical sensory processing in Autism Spectrum Disorder (ASD). Utilizing a novel double-mutant mouse model (Cntnap2 x Shank3), we will map sensory-gated cortical ensembles in the primary somatosensory cortex. Aim 1 will characterize single-unit and population responses using high-density Neuropixels 2.0 arrays. Aim 2 will test the hypothesis that optogenetic restoration of parvalbumin-positive interneuron activity can rescue cortical synchronization and normalize sensory gating thresholds. Aim 3 will construct a biophysically detailed microcircuit model using the Cori NERSC HPC cluster to simulate in vivo network dysrhythmias and predict novel pharmacological rescue targets.</textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Key Collaborators & Personnel Scaffolding</label>
+                            <table class="data-table" id="personnel-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Role on Project</th>
+                                        <th>Base Salary ($)</th>
+                                        <th>Fringe (%)</th>
+                                        <th>Effort (Cal Months)</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="personnel-body">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                            <button class="btn btn-secondary btn-sm section-gap" onclick="addPersonnelRow()">+ Add Personnel Line</button>
+                        </div>
+
+                        <div class="form-actions section-gap">
+                            <button class="btn btn-primary" onclick="saveIntakeData()">Save & Update Proposal Architecture</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. FINANCIAL TAB -->
+                <section class="tab-pane" id="financial-tab">
+                    <div class="grid-layout cols-3-wide">
+                        <div class="sidebar-card bg-glass">
+                            <h4>Budget Controls</h4>
+                            <p class="panel-desc">Configure institutional Modified Total Direct Cost (MTDC) rules. GrantEngine-Sci automatically adjusts F&A exclusion triggers.</p>
+                            
+                            <div class="form-group">
+                                <label for="fin-project-years">Project Duration (Years)</label>
+                                <select id="fin-project-years" class="text-input" onchange="regenerateBudget()">
+                                    <option value="1">1 Year</option>
+                                    <option value="2">2 Years</option>
+                                    <option value="3">3 Years</option>
+                                    <option value="4">4 Years</option>
+                                    <option value="5" selected>5 Years</option>
+                                </select>
+                            </div>
+
+                            <div class="compliance-box info">
+                                <h5>MTDC Exclusion Rules:</h5>
+                                <ul>
+                                    <li>Equipment &ge; $5,000 unit cost excluded.</li>
+                                    <li>Subaward costs &gt; $25,000 excluded.</li>
+                                    <li>Graduate Student Tuition Remission excluded.</li>
+                                    <li>Patient Care Costs excluded.</li>
+                                </ul>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="fin-tuition">Annual Tuition Remission ($/student)</label>
+                                <input type="number" id="fin-tuition" class="text-input" value="18000" onchange="regenerateBudget()">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="fin-salary-cap">NIH Salary Cap Limit ($)</label>
+                                <input type="number" id="fin-salary-cap" class="text-input" value="221900" onchange="regenerateBudget()">
+                                <p class="field-desc">Executive Level II Cap applied to Personnel base.</p>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="fin-subaward">Total Subaward Cost ($)</label>
+                                <input type="number" id="fin-subaward" class="text-input" value="65000" onchange="regenerateBudget()">
+                                <p class="field-desc">Note: $25k is subject to F&A; remaining is excluded.</p>
+                            </div>
+                        </div>
+
+                        <div class="main-card card bg-glass">
+                            <div class="tabs-sub">
+                                <button class="tab-sub-item active" data-subtab="budget-calc" onclick="switchSubTab(this)">Multi-Year Cost Modeler</button>
+                                <button class="tab-sub-item" data-subtab="budget-justification" onclick="switchSubTab(this)">Budget Justification Narrative</button>
+                            </div>
+
+                            <!-- Subtab: Budget Calculator -->
+                            <div class="subtab-pane active" id="budget-calc">
+                                <div class="pane-header-actions">
+                                    <h4>Personnel & Direct Cost Matrix</h4>
+                                    <button class="btn btn-secondary btn-sm" onclick="exportBudgetToCSV()">Export to CSV (Excel)</button>
+                                </div>
+                                <div class="budget-scroll">
+                                    <table class="data-table budget-table" id="calculated-budget-table">
+                                        <!-- Will be populated dynamically by JS -->
+                                    </table>
+                                </div>
+
+                                <div class="section-gap">
+                                    <h4>Consumables, Core Facilities & Equipment</h4>
+                                    <p class="field-desc">Translate your experimental goals (e.g., RNA-seq runs, imaging hours) into line item costs using institutional rate cards.</p>
+                                    
+                                    <div class="equipment-form grid-layout cols-3">
+                                        <div class="form-group">
+                                            <label>Select Item Type</label>
+                                            <select id="eq-type" class="text-input" onchange="adjustFacilityRate()">
+                                                <option value="confocal">Confocal Microscopy (Core Facility) — $65/hr</option>
+                                                <option value="rnaseq">RNA-seq Libraries & Sequencing — $1,200/run</option>
+                                                <option value="neuropixel">Neuropixels 2.0 Probes — $1,800/unit</option>
+                                                <option value="hpc">NERSC HPC GPU Core allocation — $2.50/node-hr</option>
+                                                <option value="equipment">Centrifuge / Electrophys Rig (Equipment) — $12,500/unit</option>
+                                                <option value="custom">Custom Line Item</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Quantity / Hours</label>
+                                            <input type="number" id="eq-qty" class="text-input" value="120">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Unit Rate ($)</label>
+                                            <input type="number" id="eq-rate" class="text-input" value="65">
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-secondary btn-sm section-gap" onclick="addConsumableItem()">Add Direct Cost Item</button>
+
+                                    <table class="data-table" id="consumables-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Description</th>
+                                                <th>Type</th>
+                                                <th>Unit Cost</th>
+                                                <th>Qty</th>
+                                                <th>Total Cost</th>
+                                                <th>MTDC Status</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="consumables-body">
+                                            <!-- Populated by JS -->
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="budget-summary-box section-gap">
+                                    <div class="summary-line">
+                                        <span>Total Direct Costs (5 Years):</span>
+                                        <span class="val" id="summary-total-direct">$0</span>
+                                    </div>
+                                    <div class="summary-line">
+                                        <span>F&A (Indirect) Exclusions:</span>
+                                        <span class="val text-warning" id="summary-exclusions">-$0</span>
+                                    </div>
+                                    <div class="summary-line">
+                                        <span>F&A Base (MTDC Applicable):</span>
+                                        <span class="val" id="summary-fa-base">$0</span>
+                                    </div>
+                                    <div class="summary-line">
+                                        <span>Indirect Costs (54.5% F&A):</span>
+                                        <span class="val" id="summary-fa-cost">$0</span>
+                                    </div>
+                                    <hr>
+                                    <div class="summary-line total">
+                                        <span>Cumulative Proposal Total:</span>
+                                        <span class="val text-success" id="summary-total-proposal">$0</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Subtab: Budget Justification -->
+                            <div class="subtab-pane" id="budget-justification">
+                                <div class="pane-header-actions">
+                                    <h4>Dynamic Budget Justification</h4>
+                                    <button class="btn btn-secondary btn-sm" onclick="compileBudgetJustification()">Re-Generate Narrative</button>
+                                </div>
+                                <p class="field-desc">Fully written, audit-ready justification explaining personnel roles (calendar months), equipment exclusions, and consumables.</p>
+                                
+                                <div class="academic-preview-box">
+                                    <div id="budget-justification-preview" class="academic-text">
+                                        <!-- Populated by JS -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. COMPLIANCE TAB -->
+                <section class="tab-pane" id="compliance-tab">
+                    <div class="grid-layout cols-3-wide">
+                        <div class="sidebar-card bg-glass">
+                            <h4>Compliance Documents</h4>
+                            <p class="panel-desc">Generate agency-mandated administrative packages structured around your project core.</p>
+                            <nav class="sub-menu">
+                                <button class="sub-nav-item active" onclick="switchComplianceSub('biosketch-pane', this)">NIH SciENcv Biosketch</button>
+                                <button class="sub-nav-item" onclick="switchComplianceSub('dms-pane', this)">NIH 2023 DMS Plan</button>
+                                <button class="sub-nav-item" onclick="switchComplianceSub('facilities-pane', this)">Facilities & Resources</button>
+                                <button class="sub-nav-item" onclick="switchComplianceSub('letters-pane', this)">Letters & Commitments</button>
+                            </nav>
+                        </div>
+
+                        <div class="main-card card bg-glass">
+                            <!-- Pane: Biosketch -->
+                            <div class="compliance-sub-pane active" id="biosketch-pane">
+                                <h4>Biosketch Builder (NIH / NSF Compliant)</h4>
+                                <p class="field-desc">Translate professional accomplishments into targeted statements addressing the specific objectives of the active proposal.</p>
+                                
+                                <div class="form-group">
+                                    <label for="bio-personal-statement">Section A: Personal Statement</label>
+                                    <p class="field-desc">Focus on framing your past research to show direct relevance and risk mitigation for this proposal.</p>
+                                    <textarea id="bio-personal-statement" class="textarea-input" rows="5">Dr. Sarah Jenkins has over 15 years of experience in system neurophysiology, focusing on cortical dynamics in preclinical neurodevelopmental disease models. As PI, she will oversee the integration of High-Density Neuropixels recording with optogenetic interneuron stimulation. Her lab has pioneered microcircuit synchrony analysis routines, mitigating potential technical risks in computational modeling associated with Aim 3. In the current application, she will dedicate 2.0 calendar months of effort to coordinate subaward workflows and direct the animal phenotype testing core.</textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="bio-contributions">Section C: Contribution to Science (Major Citation & Impact)</label>
+                                    <textarea id="bio-contributions" class="textarea-input" rows="6">1. Characterization of Somatosensory Gating Deficits in Monogenic ASD Models.
+We discovered that Shank3 mutations cause selective suppression of fast-spiking basket cells in cortical layer IV, resulting in uncontrolled feedforward excitation.
+- Jenkins S., et al. (2022) Journal of Neuroscience. PMID: 34569871.
+- Jenkins S., and Alvarez K. (2024) Nature Communications. DOI: 10.1038/s41467-024-9988.
+
+2. Development of Open-Source Optogenetic Neural Ensemble Isolation Algorithms.
+We engineered an unsupervised clustering pipeline designed to isolate coupled neural assemblies from real-time optogenetic excitation spikes.
+- Jenkins S., et al. (2020) Neural Computation. PMID: 32014562.</textarea>
+                                </div>
+
+                                <button class="btn btn-primary" onclick="compileBiosketch()">Generate Styled Biosketch Output</button>
+
+                                <div class="academic-preview-box section-gap">
+                                    <div id="biosketch-preview" class="academic-text">
+                                        <!-- Compiled document goes here -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Pane: DMS -->
+                            <div class="compliance-sub-pane" id="dms-pane">
+                                <h4>Data Management & Sharing (DMS) Plan</h4>
+                                <p class="field-desc">Adheres to 2023+ NIH and NSF data sharing policies, structuring data preservation timelines and oversight metrics.</p>
+                                
+                                <div class="form-container grid-layout cols-2">
+                                    <div class="form-group" style="grid-column: span 2; margin-bottom: 12px;">
+                                        <label for="dms-domain">Scientific Domain Preset (Auto-Fill)</label>
+                                        <select id="dms-domain" class="text-input" onchange="applyDMSPreset()">
+                                            <option value="neuro">Preclinical Neurophysiology (DANDI Archive / NWB)</option>
+                                            <option value="genomics">Human Genomics & Transcriptomics (dbGaP / FASTQ)</option>
+                                            <option value="proteomics">Proteomics Mass Spectrometry (PRIDE / mzML)</option>
+                                            <option value="ml-edge">Cyber-Physical Systems & Edge ML (Zenodo / JSON)</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="dms-data-types">Primary Data Types Generated</label>
+                                        <input type="text" id="dms-data-types" class="text-input" value="In vivo electrophysiology Neuropixels spike times, animal behavioral videos, and Python network modeling code.">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="dms-est-size">Estimated Data Volume</label>
+                                        <input type="text" id="dms-est-size" class="text-input" value="~15 Terabytes across 5 years.">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="dms-repository">Target Public Repository</label>
+                                        <input type="text" id="dms-repository" class="text-input" value="DANDI Archive (for neurophysiology data), GitHub / Zenodo (for software modeling scripts).">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="dms-metadata-standards">Metadata Standards Used</label>
+                                        <input type="text" id="dms-metadata-standards" class="text-input" value="Neurodata Without Borders (NWB:N) standard file formats.">
+                                    </div>
+                                </div>
+
+                                <button class="btn btn-primary section-gap" onclick="compileDMSPlan()">Generate DMS Plan</button>
+
+                                <div class="academic-preview-box section-gap">
+                                    <div id="dms-preview" class="academic-text">
+                                        <!-- Compiled document goes here -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Pane: Facilities -->
+                            <div class="compliance-sub-pane" id="facilities-pane">
+                                <h4>Facilities, Equipment & Other Resources Builder</h4>
+                                <p class="field-desc">Automatically synthesizes lab space metrics, local core facility equipment, and institutional compute networks into a high-strength feasibility argument.</p>
+                                
+                                <div class="form-group">
+                                    <label for="fac-laboratory">Laboratory Space & Capacity</label>
+                                    <textarea id="fac-laboratory" class="textarea-input" rows="3">The Jenkins Laboratory occupies 1,200 sq. ft. of dedicated space in the Biomedical Sciences Building at Southern State University. This includes four electrophysiology isolation cubicles and a dedicated animal surgery suite equipped with gas anesthesia and stereotaxic frames.</textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="fac-computers">Computational Resources</label>
+                                    <textarea id="fac-computers" class="textarea-input" rows="3">Computational assets include two local Linux GPU workstations (each housing 4x NVIDIA H100 cards) for fast spiking analysis. Additionally, our lab has an active allocation at NERSC (Cori/Perlmutter supercomputing cluster) providing 100,000 node-hours/year.</textarea>
+                                </div>
+
+                                <button class="btn btn-primary" onclick="compileFacilities()">Generate Facilities Statement</button>
+
+                                <div class="academic-preview-box section-gap">
+                                    <div id="facilities-preview" class="academic-text">
+                                        <!-- Compiled document goes here -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Pane: Letters -->
+                            <div class="compliance-sub-pane" id="letters-pane">
+                                <h4>Letters of Support & Subaward Workflow Coordinator</h4>
+                                <p class="field-desc">Draft customizable templates proving institutional backing, external collaborator commitments, or facility access.</p>
+                                
+                                <div class="form-group">
+                                    <label for="let-type">Letter Template Type</label>
+                                    <select id="let-type" class="text-input" onchange="adjustLetterForm()">
+                                        <option value="dept-chair">Department Chair / Dean Cost-Share & Space Commitment</option>
+                                        <option value="collaborator">External Collaborator (Scientific Letter of Intent)</option>
+                                        <option value="core-facility">Core Facility Access Agreement (Microscopy/HPC Core)</option>
+                                    </select>
+                                </div>
+
+                                <div id="letter-fields">
+                                    <!-- Dynamic fields go here -->
+                                </div>
+
+                                <button class="btn btn-primary" onclick="compileLetter()">Generate Letter of Support</button>
+
+                                <div class="academic-preview-box section-gap">
+                                    <div id="letter-preview" class="academic-text">
+                                        <!-- Compiled document goes here -->
+                                    </div>
+                                </div>
+
+                                <div class="section-gap" style="margin-top: 40px; border-top: 1px solid var(--border-color); padding-top: 30px;">
+                                    <h4>Subaward Collaboration Package Tracker</h4>
+                                    <p class="field-desc">Monitor document submission status from external subaward PIs and co-investigators. Track Biosketches, Budgets, and Letters of Intent.</p>
+                                    
+                                    <div class="equipment-form section-gap" style="background-color: rgba(255, 255, 255, 0.01); margin-top: 12px;">
+                                        <div class="grid-layout cols-3">
+                                            <div class="form-group">
+                                                <label>Collaborator Name / Institution</label>
+                                                <input type="text" id="sub-tracker-name" class="text-input" value="Dr. Richard Henderson (State Univ)">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Subaward Direct Budget ($)</label>
+                                                <input type="number" id="sub-tracker-budget" class="text-input" value="45000">
+                                            </div>
+                                            <div class="form-group" style="display: flex; justify-content: flex-end; align-items: flex-end;">
+                                                <button class="btn btn-secondary btn-block" onclick="addSubawardCollaborator()">Add Subaward Partner</button>
+                                            </div>
+                                        </div>
+                                        
+                                        <table class="data-table" id="subaward-tracker-table" style="margin-top: 16px;">
+                                            <thead>
+                                                <tr>
+                                                    <th>Institution / Investigator</th>
+                                                    <th>Target Budget</th>
+                                                    <th>Biosketch</th>
+                                                    <th>Budget Forms</th>
+                                                    <th>LOI Signed</th>
+                                                    <th>Progress</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="subaward-tracker-body">
+                                                <!-- Dynamic list of partners -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. TECHNICAL NARRATIVE TAB -->
+                <section class="tab-pane" id="narrative-tab">
+                    <div class="grid-layout cols-3-wide">
+                        <div class="sidebar-card bg-glass">
+                            <h4>Narrative & Blueprints</h4>
+                            <p class="panel-desc">Structure your Technical Strategy for review-proofing and visual compliance.</p>
+                            <nav class="sub-menu">
+                                <button class="sub-nav-item active" onclick="switchNarrativeSub('aims-pane', this)">Specific Aims Structurer</button>
+                                <button class="sub-nav-item" onclick="switchNarrativeSub('pitfalls-pane', this)">Plan B: Pitfalls & Strategies</button>
+                                <button class="sub-nav-item" onclick="switchNarrativeSub('blueprints-pane', this)">Visual Diagram Blueprinting</button>
+                            </nav>
+                        </div>
+
+                        <div class="main-card card bg-glass">
+                            
+                            <!-- Subpane: Specific Aims Structurer -->
+                            <div class="narrative-sub-pane active" id="aims-pane">
+                                <h4>Specific Aims Structurer (4-Paragraph Framework)</h4>
+                                <p class="field-desc">Reviewers look for fatal conceptual gaps. Structure your 1-page summary to explicitly state the gap, hypothesis, aims, and payload.</p>
+                                
+                                <div class="form-group">
+                                    <label for="aims-p1">1. The Hook & The Gap</label>
+                                    <p class="field-desc">State the background, what is known, and the critical knowledge gap causing an operational bottleneck.</p>
+                                    <textarea id="aims-p1" class="textarea-input" rows="3">Sensory hypersensitivity affects over 90% of individuals with Autism Spectrum Disorder (ASD), severely impacting life quality. While mouse genetic models like Shank3 and Cntnap2 recapitulate sensory phenotypes, the underlying cortical circuit dysfunction remains unresolved. Specifically, it is unknown how spatial coordination between feedforward excitation and local parvalbumin-positive (PV+) interneuronal inhibition breaks down during sensory gating in somatosensory cortex. This lack of mechanistic detail constitutes a critical gap in knowledge that blocks the development of targeted electrophysiological or pharmacological interventions.</textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="aims-p2">2. The Solution & Central Hypothesis</label>
+                                    <p class="field-desc">Define your long-term goal, objective, central hypothesis, and the rationale for the project.</p>
+                                    <textarea id="aims-p2" class="textarea-input" rows="3">Our long-term goal is to map sensory microcircuit failures in neurodevelopmental models to find druggable nodes. The objective of this application is to determine how layer-specific PV+ interneuron dysrhythmia drives sensory gating failures. Our central hypothesis is that Shank3 deletion disrupts PV+ excitatory input, causing layer IV desynchronization and a loss of sensory signal filtering. The rationale is that characterizing this circuit bottleneck will reveal exact temporal windows where optogenetic stimulation can restore normal processing.</textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="aims-p3">3. The Specific Aims (2-3 distinct aims)</label>
+                                    <p class="field-desc">Ensure Aims are logically parallel and NOT interdependent (i.e. Aim 2 can succeed even if Aim 1 yields negative results).</p>
+                                    <textarea id="aims-p3" class="textarea-input" rows="4">Aim 1: Map layer-specific somatosensory population dynamics during sensory gating. We will use high-density Neuropixels 2.0 arrays in Shank3-/- mice in vivo to record cortical ensembles.
+Aim 2: Restore sensory-gated cortical synchronization using cell-type specific optogenetic stimulation. We will drive PV+ interneurons in somatosensory cortex during sensory pulse intervals.
+Aim 3: Develop a biophysically detailed microcircuit model of the layer IV cortical column. We will use supercomputing systems to model synaptic deficits and predict pharmacological targets.</textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="aims-p4">4. Payoff & Impact Statement</label>
+                                    <p class="field-desc">Conclude with the expected outcomes, direct impact, and a statement of conceptual innovation.</p>
+                                    <textarea id="aims-p4" class="textarea-input" rows="3">This research is innovative because it links microcircuit measurements directly with computational rescue models. The expected outcome is the definition of a cortical signature for sensory processing failures. The positive impact will be providing a preclinical screening platform for next-generation ASD therapeutic testing.</textarea>
+                                </div>
+
+                                <button class="btn btn-primary" onclick="compileSpecificAims()">Compile Specific Aims Narrative</button>
+
+                                <div class="academic-preview-box section-gap">
+                                    <div id="aims-preview" class="academic-text">
+                                        <!-- Compiled Specific Aims -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Subpane: Pitfalls & Plan B -->
+                            <div class="narrative-sub-pane" id="pitfalls-pane">
+                                <h4>Aim-by-Aim Plan B: Defensive Strategy</h4>
+                                <p class="field-desc">Every Aim must contain a formal "Potential Pitfalls and Alternative Strategies" section to preempt reviewer criticism.</p>
+                                
+                                <div class="form-group">
+                                    <label for="pit-aim1">Aim 1 Pitfalls & Alternatives</label>
+                                    <textarea id="pit-aim1" class="textarea-input" rows="3">Potential Pitfall: The yield of single-unit isolation from layer IV in Shank3 mutants may be lower than wildtype due to cortical thinning or neural loss.
+Alternative Strategy: If unit yield drops below 15 units per probe, we will shift to multi-unit activity (MUA) envelope power analysis and supplement recordings with local field potential (LFP) coherence measurements, which remain highly robust under lower cell densities.</textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="pit-aim2">Aim 2 Pitfalls & Alternatives</label>
+                                    <textarea id="pit-aim2" class="textarea-input" rows="3">Potential Pitfall: Optogenetic stimulation of PV+ cells may trigger rebound excitation or seizure-like events due to hyperpolarization-activated currents.
+Alternative Strategy: We will apply ramping laser profiles (sine-wave or exponential offsets) instead of square pulses, which reduces synchronous rebound spikes. Additionally, we will test channelrhodopsin-2 alternatives such as Chronos for higher temporal precision.</textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="pit-aim3">Aim 3 Pitfalls & Alternatives</label>
+                                    <textarea id="pit-aim3" class="textarea-input" rows="3">Potential Pitfall: Computational models of layer IV microcircuits may fail to converge or require excessive optimization time due to highly degenerate parameter spaces.
+Alternative Strategy: We will use genetic algorithms coupled with parallel Latin Hypercube sampling to map the parameter space. If convergence fails, we will reduce model complexity to a rate-based population model and constrain synaptic weights using our in vivo local field potential datasets from Aim 1.</textarea>
+                                </div>
+
+                                <button class="btn btn-primary" onclick="compilePlanB()">Generate Plan B Section</button>
+
+                                <div class="academic-preview-box section-gap">
+                                    <div id="planb-preview" class="academic-text">
+                                        <!-- Compiled Plan B -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Subpane: Diagram Blueprinting -->
+                            <div class="narrative-sub-pane" id="blueprints-pane">
+                                <h4>Visual Diagram Blueprinting</h4>
+                                <p class="field-desc">Produce visual vector SVG components or LaTeX TikZ specifications to replace heavy paragraphs of text. Reviewers appreciate clean visual workflow and Gantt charts.</p>
+                                
+                                <div class="grid-layout cols-2">
+                                    <div class="form-group">
+                                        <label for="diagram-type">Blueprint Type</label>
+                                        <select id="diagram-type" class="text-input" onchange="renderBlueprint()">
+                                            <option value="gantt">5-Year Gantt Timeline Chart</option>
+                                            <option value="workflow">Experimental / Methodological Workflow</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="diagram-render-mode">Render Mode</label>
+                                        <select id="diagram-render-mode" class="text-input" onchange="renderBlueprint()">
+                                            <option value="svg">Vector SVG (Browser Interactive)</option>
+                                            <option value="tikz">LaTeX TikZ Code (Export Ready)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="diagram-render-container section-gap">
+                                    <div id="blueprint-canvas" class="blueprint-canvas">
+                                        <!-- SVG or TikZ Code will go here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. RED-TEAM AUDIT TAB -->
+                <section class="tab-pane" id="audit-tab">
+                    <div class="grid-layout cols-3-wide">
+                        <div class="sidebar-card bg-glass">
+                            <h4>Red-Team Reviewer</h4>
+                            <p class="panel-desc">A simulated, highly critical study section review board targeting weaknesses in methodological logic, statistical power, and operations.</p>
+                            
+                            <div class="score-card">
+                                <h5>Simulated Impact Score</h5>
+                                <div class="score-display">
+                                    <span id="audit-score-num">4.8</span>
+                                    <span class="score-scale">/ 9.0</span>
+                                </div>
+                                <div class="score-meter">
+                                    <div class="score-meter-fill" id="audit-score-fill" style="width: 53%;"></div>
+                                </div>
+                                <p class="score-desc" id="audit-score-desc">Moderate Merit. Revisions required to secure funding.</p>
+                            </div>
+
+                            <button class="btn btn-primary btn-block" onclick="runAuditScanner()">Run Live Logic Audit</button>
+                        </div>
+
+                        <div class="main-card card bg-glass">
+                            <h3>Adversarial Logic & Statistical Power Scans</h3>
+                            <p class="card-subtitle">Automated scanner identifying fatal points of failure that cause immediate review triage.</p>
+                            
+                            <div class="audit-alerts-list" id="audit-alerts-container">
+                                <!-- Populated dynamically by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. EXPORT CENTER TAB -->
+                <section class="tab-pane" id="export-tab">
+                    <div class="grid-layout cols-3-wide">
+                        <div class="sidebar-card bg-glass">
+                            <h4>Export Formatting</h4>
+                            <p class="panel-desc">Configure compilation settings for submitting to government portals or sending packages to institutional administrators.</p>
+                            
+                            <div class="form-group">
+                                <label for="exp-format">Target Format</label>
+                                <select id="exp-format" class="text-input" onchange="updateExportFormat()">
+                                    <option value="markdown">Pandoc-Ready Markdown (.md)</option>
+                                    <option value="latex">Clean LaTeX Template (.tex)</option>
+                                    <option value="academic-html">Styled Academic Print View (HTML)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="exp-margin">Margin Width</label>
+                                <select id="exp-margin" class="text-input" onchange="updateExportText()">
+                                    <option value="0.5">0.5 inch (NIH Standard Maximum)</option>
+                                    <option value="1.0">1.0 inch (NSF/Academic Standard)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="exp-font">Academic Font Face</label>
+                                <select id="exp-font" class="text-input" onchange="updateExportText()">
+                                    <option value="helvetica">Arial / Helvetica (High Legibility)</option>
+                                    <option value="times">Times New Roman (Traditional)</option>
+                                    <option value="computer-modern">Computer Modern (LaTeX Default)</option>
+                                </select>
+                            </div>
+
+                            <button class="btn btn-primary btn-block" onclick="compileAndDownload()">Download Document Package</button>
+                        </div>
+
+                        <div class="main-card card bg-glass">
+                            <div class="export-header-row">
+                                <h3>Compiled Proposal Document Viewer</h3>
+                                <div class="actions">
+                                    <button class="btn btn-secondary btn-sm" onclick="copyCompiledText()">Copy Code</button>
+                                </div>
+                            </div>
+                            <p class="card-subtitle">Pre-assembled document package ready for parsing pipelines.</p>
+                            
+                            <div class="code-export-box">
+                                <pre><code id="export-code-block" class="hljs"></code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Core App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>

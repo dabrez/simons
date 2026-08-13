@@ -1,0 +1,19 @@
+{
+  "name": "grantengine-sci",
+  "version": "1.2.0",
+  "description": "Academic STEM Grant Pre-Award Automation & Budget Escalation System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "academic-grant",
+    "budgeting",
+    "pre-award",
+    "preclinical",
+    "nih",
+    "nsf"
+  ],
+  "author": "Antigravity Pair Programmer",
+  "license": "MIT"
+}
